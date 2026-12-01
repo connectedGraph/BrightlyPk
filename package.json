@@ -1,0 +1,62 @@
+{
+  "name": "brightly-pk",
+  "version": "2.0.0",
+  "description": "高中数学实时答题 PK 平台：自定义题库、限时抢答、积分天梯、错题本与 AI 题目录入。",
+  "main": "index.js",
+  "scripts": {
+    "dev": "tsx server.ts",
+    "build": "next build",
+    "start": "NODE_ENV=production tsx server.ts",
+    "seed": "tsx src/db/sqlite/seed.ts",
+    "bot": "tsx scripts/companion-bot.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/connectedGraph/BrightlyPk.git"
+  },
+  "keywords": [
+    "quiz",
+    "math",
+    "education",
+    "nextjs",
+    "typescript",
+    "websocket",
+    "sqlite",
+    "katex",
+    "realtime",
+    "pk"
+  ],
+  "author": "connectedGraph",
+  "license": "MIT",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/connectedGraph/BrightlyPk/issues"
+  },
+  "homepage": "https://github.com/connectedGraph/BrightlyPk#readme",
+  "dependencies": {
+    "katex": "^0.19.0",
+    "lucide-react": "^1.57.0",
+    "next": "^14.2.23",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "undici": "^8.12.2",
+    "uuid": "^14.0.3",
+    "ws": "^8.22.0"
+  },
+  "devDependencies": {
+    "@types/katex": "^0.16.8",
+    "@types/node": "^26.6.5",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@types/uuid": "^10.0.0",
+    "@types/ws": "^8.18.2",
+    "autoprefixer": "^10.6.1",
+    "postcss": "^8.5.30",
+    "tailwindcss": "^3.4.19",
+    "tsx": "^4.23.15",
+    "typescript": "~5.7.3"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

@@ -1,515 +1,234 @@
-# 🎮 BrightlyPK
+# Brightly PK
 
-> 一个支持在线自定义题库、实时匹配、积分制对战的答题 PK 平台。  
-> 首期题库聚焦高中数学。它最初来自我和一位好友对高考体系下学习方式的一点“幻想”：
->
-> **练习不一定非得像服刑，反馈也不该只能等到下一次月考。**
+> 高中数学实时答题 PK 平台：自定义题库、限时抢答、积分天梯、错题沉淀、AI 题目录入。
 
----
+![对战界面](docs/screenshots/02-battle.png)
 
-## 这个项目是什么
+Brightly PK 最初来自我和一位好友对高中学习方式的一点“幻想”：
 
-BrightlyPK 是一个基于 **Node.js + WebSocket** 的实时答题对战平台。
+**练习不一定非得像服刑，反馈也不该只能等到下一次月考。**
 
-用户可以选择题目难度，进入匹配队列，与另一名玩家进行实时答题 PK。系统会根据答题正确率与速度计算得分，并在对战结束后记录战绩、错题和积分变化。
+于是有了这个项目：把刷题做成 1v1 限时抢答，答错自动进错题本，题目可以直接用截图 + AI 录进自己的题库。首期题库聚焦高中数学（258 道，含解析与 LaTeX）。
 
-目前项目已经具备：
-
-- 实时匹配与实时对战
-- 简单 / 中等 / 困难三档题目
-- 积分制结算
-- 错题本与 Markdown 导出
-- 好友系统、对战邀请
-- 实时聊天
-- 基础个人战绩统计
-
-它不是一个成熟商业产品，更像是一个**真的被做出来了的学生项目原型**。  
-技术实现有不少朴素甚至笨重的地方，但也正因为如此，它完整记录了我从“只会写静态 HTML”到第一次真正摸到全栈项目骨架的过程。
+[![License: MIT](https://img.shields.io/badge/License-MIT-black.svg)](LICENSE)
+[![Node](https://img.shields.io/badge/Node.js-%E2%89%A522.5-339933.svg)](https://nodejs.org/)
+[![Next.js](https://img.shields.io/badge/Next.js-14-black.svg)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178c6.svg)](https://www.typescriptlang.org/)
 
 ---
 
-## 项目来路
+## 功能
 
-这个项目做于**大一上学期**，最初是为了参加一次小挑战杯相关的校内项目。
+### 实时对战
 
-那时候我刚从静态网页起步，对后端、实时通信、接口设计、状态管理这些东西基本都没有完整概念。  
-BrightlyPK 就是在这样的状态下，一点一点硬啃出来的：
+- 天梯排位、2 人房间、单人练习三种模式
+- 简单 / 中等 / 困难三档难度，限时抢答
+- 按正确性与答题耗时动态计分，实时更新天梯
+- 无人可匹配时自动接入陪练 AI，随时能开一局
+- 答错题目自动进入个人错题本
 
-- 一开始只会堆 HTML 页面
-- 后来开始接触 Express
-- 再后来理解接口、Session、WebSocket
-- 最后才慢慢拼出一个能跑通的实时对战系统
+### 题库与 AI 录入
 
-这也是我**正式入坑 Node.js** 的项目。
+- 内置 258 道高中数学题，覆盖选择、多选、填空，带完整解析
+- 题库支持搜索、难度 / 题型筛选、收藏
+- Studio 工作台：截屏 `Ctrl+V` 粘贴题目图片，调用任意 OpenAI 兼容多模态接口做 OCR，直接结构化为 LaTeX 题目
+- 一键生成变式题、题型拔高、AI 错因诊断、LaTeX 规范化
+- 左侧编辑、右侧 KaTeX 实时预览，确认后直接入库
 
-整个过程中，我基本负责了全部代码实现，项目文档也大多由我完成。  
-小组里还有七位几乎不懂编程的队友。坦白说，他们所有人的投入时间加起来，未必有我一个人多；但项目推进中的一些杂事、材料准备、配合工作，确实也离不开他们，仍然值得感谢。
+### 错题本
 
-后期数学题录入，我还外包给了几位后来加入、一起蹭创新创业学分和奖项的队友。  
-整体看下来，居然还真做出了点“像那么回事”的味道。
+- 自动记录对局与自测中的错题
+- 展示你的作答、正确答案、完整解析与错因
+- 一键导出 Markdown，可直接放进 Obsidian / Notion
 
-不过项目最终没有通过本校冬季的创业校赛，于是就这样先落了尘。
+### 社交
 
----
-
-## 关于 AI
-
-BrightlyPK 的开发过程，几乎全程借助了 **DeepSeek 网页会话**。
-
-尤其是在当时：
-
-- 长上下文够用
-- 可以无限续写
-- 网页端免费对话限制宽松
-- 生成质量至少达到了“能继续往前推项目”的程度
-
-对一个当时还没真正理解全栈结构的人来说，这点很重要。  
-它不是替我完成项目，而是让我能在不会的时候继续往前走：问、改、再问、再改，最后慢慢看懂项目为什么应该这样搭。
-
-现在回过头看，很多生成出来的东西当然并不优雅，甚至有些地方挺粗糙。  
-但即便在今天，我仍然觉得这段经历值得一提。
-
-至于最初计划书里写的：
-
-- AI 对手匹配
-- AI 题目生成
-- AI 错题诊断
-- AI 举一反三训练
-
-这些功能，**目前还没有真正完整落地**。  
-它们不是删掉了，而是暂时停在了设想和局部探索阶段。
-
-随着 Codex、Claude Code 等 AI Agent IDE 的完善，如果后续我因为一点执念重新填坑，这部分大概率还会继续做下去。
+- 好友申请、好友列表、天梯积分与胜负展示
+- 一对一实时私信，支持一键邀请好友开房间 PK
+- 世界聊天大厅，全站实时广播
+- Base64 敏感词库 + DFA 审查，自动掩码脱敏
 
 ---
 
-## 最初的产品设想
+## 截图
 
-这个项目最开始想做的，并不只是“在线刷题”。
+| 对战竞技场 | 题库中心 |
+| --- | --- |
+| ![对战](docs/screenshots/02-battle.png) | ![题库](docs/screenshots/03-qbank.png) |
 
-它想解决的是一种很常见但不太被认真对待的问题：
+| AI 题目录入 Studio | 错题本 |
+| --- | --- |
+| ![Studio](docs/screenshots/08-studio.png) | ![错题本](docs/screenshots/05-error-bank.png) |
 
-> 学生在学习中获得反馈的周期太长了。  
-> 一次努力往往要等到周测、月考甚至期末，才知道有没有用。
+| 天梯榜 | 好友私聊 |
+| --- | --- |
+| ![天梯](docs/screenshots/04-leaderboard.png) | ![私聊](docs/screenshots/06-social.png) |
 
-所以 BrightlyPK 的核心设想是：
-
-- 把部分练习变成轻量级竞技
-- 把正确反馈缩短到分钟级
-- 让进步不是抽象口号，而是能直接看到的积分、胜负、错题轨迹
-
-在最理想的版本里，它希望服务不同层级的学生：
-
-- **学困生**：用更短、更轻的挑战降低启动成本，重新积累“我也能做对”的体验
-- **中等生**：把不明显的小进步转成可见反馈，减少长期平台期带来的倦怠
-- **优等生**：通过更高质量的同层切磋，把竞争从纯排名拉回能力本身
-
-这些想法放在今天看，当然有学生项目常见的“理想偏多、工程偏少”。  
-但它们确实构成了这个项目最初的精神内核。
+| 世界聊天 | 竞技大厅 |
+| --- | --- |
+| ![世界聊天](docs/screenshots/07-world-chat.png) | ![大厅](docs/screenshots/01-lobby.png) |
 
 ---
 
-## ✨ 已实现功能
+## 技术栈
 
-### 1. 实时对战
-
-- 根据难度进入匹配队列
-- 双人匹配成功后开启对局
-- WebSocket 实时同步答题进度
-- 每场对战包含固定题量
-- 根据正确率与答题速度结算得分
-
-### 2. 题库与题型
-
-- 支持自定义题库
-- 支持填空题与选择题
-- 已加入多选题相关逻辑
-- 支持 LaTeX 数学公式渲染
-- 题目按难度分层
-
-### 3. 错题本
-
-- 自动记录答错题目
-- 支持错题回顾
-- 支持导出 Markdown
-- 便于后续进一步做错因分析与二次训练
-
-### 4. 好友与聊天
-
-- 添加好友
-- 接收与处理好友申请
-- 查看好友列表
-- 好友之间实时聊天
-- 支持好友对战邀请
-
-### 5. 战绩统计
-
-- 积分
-- 胜场 / 败场
-- 胜率
-- 单场对战记录
-- 基础答题统计
+| 层 | 选型 |
+| --- | --- |
+| 前端 | Next.js 14 App Router、React 18、TypeScript、Tailwind CSS |
+| 数学排版 | KaTeX（自建 LaTeX 混合文本渲染器） |
+| 服务端 | Node.js 原生 HTTP + Next.js 自定义 server |
+| 实时通信 | `ws`，与 HTTP 共用端口，统一房间 / 匹配 / 对局状态机 |
+| 数据库 | Node.js 内置 `node:sqlite`（`DatabaseSync`），WAL 模式 |
+| 数据层 | `IDatabaseAdapter` 仓储接口，可按同一契约替换为 PostgreSQL / MySQL |
+| AI | 任意 OpenAI 兼容 Chat Completions 接口（支持多模态图片输入） |
+| 安全 | scrypt 加盐密码哈希、HttpOnly Cookie、DFA 敏感词审查 |
 
 ---
 
-## 🚀 快速开始
+## 快速开始
 
 ### 环境要求
 
-- Node.js 18+
-- 现代浏览器
-- 浏览器需支持 WebSocket
+- **Node.js >= 22.5**（项目依赖内置的 `node:sqlite`，推荐 Node 24）
+- npm
+- 现代浏览器（需要 WebSocket）
 
-### 1. 克隆项目
-
-```bash
-git clone <repository-url>
-cd realtime-quiz-battle
-````
-
-### 2. 安装依赖
+### 安装与启动
 
 ```bash
-npm install express ws uuid body-parser express-session cors
+git clone https://github.com/connectedGraph/BrightlyPk.git
+cd BrightlyPk
+
+./install.sh          # 安装依赖并初始化 SQLite 数据库
+cp .env.example .env.local
+# 编辑 .env.local，按需填写 LLM 配置
+
+npm run dev
 ```
 
-### 3. 启动服务
+打开 <http://localhost:3000>。
+
+首次启动会自动建表，并从 `data/seed/questions.json` 灌入 258 道种子题。
+
+### 演示账号
+
+数据库初始化时会创建三个演示用户，密码均为 `123456`：
+
+| 用户名 | 天梯积分 |
+| --- | --- |
+| 极速挑战者 | 1250 |
+| 几何大师 | 1180 |
+| 函数开拓者 | 1050 |
+
+### 配置 AI 题目录入（可选）
+
+Studio 的图片 OCR、变式题等功能需要一个 OpenAI 兼容的多模态接口：
 
 ```bash
-node server.js
+OPENAI_BASE_URL=https://api.openai.com/v1
+OPENAI_API_KEY=sk-xxxx
+OPENAI_MODEL=gpt-4o-mini
 ```
 
-### 4. 访问页面
+不配置也能正常使用对战、题库、错题本、社交等功能，只是 AI 录入不可用。
+
+### 生产构建
+
+```bash
+npm run build
+npm start
+```
+
+---
+
+## 环境变量
+
+| 变量 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `PORT` | 否 | `3000` | HTTP / WebSocket 监听端口 |
+| `DB_TYPE` | 否 | `sqlite` | 数据库类型，目前实现 `sqlite` |
+| `JWT_SECRET` | 生产环境建议 | 进程级随机值 | 登录 Cookie 签名密钥；不配置时重启会使旧登录态失效 |
+| `OPENAI_BASE_URL` | 否 | `https://api.openai.com/v1` | OpenAI 兼容接口地址 |
+| `OPENAI_API_KEY` | 否 | 空 | 接口密钥 |
+| `OPENAI_MODEL` | 否 | `gpt-4o-mini` | 支持图片输入的模型名 |
+| `HTTP_PROXY` / `HTTPS_PROXY` | 否 | 空 | 访问 LLM 时使用的代理，例如 `http://127.0.0.1:7890` |
+
+---
+
+## 项目结构
 
 ```text
-http://localhost:3000
+BrightlyPk/
+├── server.ts                    # 统一 HTTP + Next.js + WebSocket 服务入口
+├── install.sh                   # 幂等安装与环境检测
+├── data/
+│   ├── seed/questions.json      # 258 道高中数学种子题库
+│   └── brightly.db              # 本地 SQLite（首次启动自动生成，已 gitignore）
+├── docs/screenshots/            # README 截图
+├── src/
+│   ├── app/                     # Next.js App Router 页面与 API
+│   │   ├── page.tsx             # 竞技大厅 / 对战
+│   │   ├── admin/               # Studio 题库管理与 AI 录入
+│   │   ├── qbank/               # 题库中心
+│   │   ├── error-bank/          # 错题本
+│   │   ├── leaderboard/         # 天梯榜
+│   │   ├── social/              # 好友与私聊
+│   │   ├── world-chat/          # 世界聊天
+│   │   └── api/                 # Auth / Questions / LLM / Chat / Audit ...
+│   ├── components/              # MathView / QuestionForm / Navbar 等
+│   ├── db/                      # 数据层
+│   │   ├── adapter.interface.ts # IDatabaseAdapter 仓储接口
+│   │   ├── schema.ts            # 实体定义
+│   │   └── sqlite/              # SQLite 适配器、建表、种子灌入
+│   ├── lib/
+│   │   ├── auth.ts              # scrypt 密码哈希与登录态
+│   │   ├── ws-server.ts         # 匹配、房间、对局状态机
+│   │   ├── math-latex.ts        # LaTeX 混合文本渲染
+│   │   ├── audit/               # 敏感词审查
+│   │   └── llm/                 # OpenAI 兼容客户端与提示词
+│   └── app/globals.css
+├── scripts/                     # 陪练机器人、聊天测试、词库生成
+└── legacy/Brightly pk/          # v1 原生 HTML / Node 原型存档
 ```
 
 ---
 
-## 🏗️ 项目结构
-
-```text
-realtime-quiz-battle/
-├── server.js                 # 后端主文件
-├── data/                     # JSON 数据存储
-│   ├── users.json            # 用户数据
-│   ├── questions.json        # 题目数据
-│   ├── battles.json          # 对战记录
-│   ├── errorBank.json        # 错题本
-│   ├── friendRequests.json   # 好友申请
-│   ├── friendships.json      # 好友关系
-│   └── chatMessages.json     # 聊天记录
-└── README.md
-```
-
----
-
-## 🎮 基本玩法
-
-### 注册登录
-
-* 首次使用需要注册账号
-* 用户名长度：3–16 位
-* 密码长度：6–20 位
-* 注册后自动分配用户 ID
-
-### 开始对战
-
-1. 选择难度
-2. 点击发起匹配
-3. 等待系统匹配对手
-4. 匹配成功后进入答题界面
-5. 对战结束后进行积分结算
-
-### 对战规则
-
-* 每场固定题量
-* 每题有限时
-* 正确率与速度共同影响得分
-* 超时视为未作答
-
----
-
-## 🔧 API 概览
-
-### 用户相关
-
-```text
-POST /api/register
-POST /api/login
-GET  /api/user
-```
-
-### 对战相关
-
-```text
-GET /api/battles/:id
-GET /api/user/battle-stats
-GET /api/battles/:id/stats
-```
-
-### 题目相关
-
-```text
-GET /api/questions
-```
-
-### 错题本相关
-
-```text
-GET    /api/error-bank
-GET    /api/error-bank/export
-DELETE /api/error-bank/clear
-```
-
-### 好友相关
-
-```text
-GET  /api/users
-POST /api/friend-request
-GET  /api/friend-requests
-POST /api/friend-request/respond
-GET  /api/friends
-GET  /api/chat/:friendId
-```
-
----
-
-## 🌐 WebSocket 消息
-
-### 客户端发送
-
-```text
-auth
-match_join
-match_cancel
-battle_ready
-answer_progress
-chat_message
-```
-
-### 服务端事件
-
-```text
-match_status
-match_found
-battle_start
-battle_update
-battle_end
-friend_request_received
-friend_request_accepted
-chat_message
-```
-
----
-
-## 🧱 技术栈
-
-### 前端
-
-* 原生 HTML / CSS / JavaScript
-* MathJax
-* Axios
-* WebSocket
-
-### 后端
-
-* Node.js
-* Express.js
-* ws
-* Session
-* JSON 文件存储
-
----
-
-## 当前技术状态
-
-这个项目的实现方式非常“入门项目”：
-
-* 数据直接落在 JSON 文件里
-* 服务端逻辑集中在单文件
-* 前端没有框架化拆分
-* 房间状态、连接状态、对战状态都比较手写
-* 很多地方能跑，但谈不上工程化优雅
-
-但这也是它最真实的一部分。
-它不是为了展示成熟架构，而是为了证明一件事：
-
-> 从零开始，哪怕一开始什么都不懂，也确实能把一个相对完整的实时 Web 项目一点点搭出来。
-
----
-
-## 📋 进度记录
-
-### 2026.05.13
-
-暂时回来填坑，整理 README 与项目现状。
-
-已完成：
-
-* 成功部署到云服务器
-* 修复多处对局相关 bug
-* 增加多选题逻辑支持
-* 优化聊天消息实时显示
-* 调整导航栏到底部布局
-
----
-
-## 待处理问题
-
-* 投影向量题目的 4D 选项 LaTeX 渲染异常
-* 题目顺序仍有伪随机问题，部署或登录后可能复现相同顺序
-* 多选题逻辑已加，但题库中尚未真正补齐多选题
-* 错题本中选择题选项显示异常
-* 一方逃跑时，对局结算与积分扣除机制仍需完善
-* 新用户注册后的导航栏显示存在异常
-
----
-
-## 后续可能继续做的东西
-
-### 题目管理
-
-* 独立题目后台
-* 题目新增 / 编辑 / 删除
-* 更方便的题库维护流程
-
-### 用户系统
-
-* 修改密码
-* 修改邮箱
-* 个性签名
-* 用户主页
-* 查看他人战绩与历史对局
-
-### 对战系统
-
-* 排行榜
-* 私人房间
-* 更完善的匹配逻辑
-* 更合理的积分变化机制
-* 逃跑判定与惩罚
-
-### AI 能力
-
-这些是最初设想里很重要、但目前仍未真正填上的部分：
-
-* AI 题目生成
-* AI 错题诊断
-* 基于知识点的同层匹配
-* 个性化复习建议
-* 根据错题自动生成变式题
-
-AI feature 都是会做的。
-只是目前先停在这里，等哪天执念又上来了，再继续往下掘。
-
----
-
-## 题目管理说明
-
-现阶段题目主要通过直接编辑 JSON 文件维护，因此格式需要格外小心。
-
-### 基本规范
-
-* JSON 中的公式斜线需要双重转义
-* 大于号、小于号建议使用 LaTeX：
-
-  * `\\lt`
-  * `\\gt`
-* 填空题：
-
-  * `options` 为空数组
-  * `type` 为 `"fill"`
-
-### 当前难度映射
-
-```text
-easy   : 1-3, 12
-medium : 4-6, 13
-hard   : 7-8, 14
-```
-
----
-
-## 题目示例
-
-```json
-{
-  "id": "q15",
-  "difficulty": "hard",
-  "type": "choice",
-  "title": "双曲线的离心率",
-  "content": "已知\\(F\\)是双曲线\\(\\dfrac{x^2}{a^2}-\\dfrac{y^2}{b^2}=1(a>0,b>0)\\)的右焦点，过点\\(F\\)作垂直于\\(x\\)轴的直线与双曲线交于\\(P\\)，\\(Q\\)两点，\\(A_1,A_2\\)分别为双曲线的左、右顶点，连接\\(A_1P\\)交\\(y\\)轴于点\\(B\\)，连接\\(BA_2\\)并延长交\\(PQ\\)于点\\(C\\)，且\\(3\\overrightarrow{FC}=\\overrightarrow{FQ}\\)，则双曲线的离心率为",
-  "options": [
-    "2",
-    "\\(\\dfrac{5}{3}\\)",
-    "3",
-    "\\(\\dfrac{5}{2}\\)"
-  ],
-  "answer": "A",
-  "analysis": "由题意得\\(P\\left(c,\\dfrac{b^2}{a}\\right),Q\\left(c,-\\dfrac{b^2}{a}\\right)\\)，\\(A_1(-a,0)\\)，直线\\(PA_1\\)方程为\\(y=\\dfrac{b^2}{a(c+a)}(x+a)\\)，令\\(x=0\\)得\\(B\\left(0,\\dfrac{b^2}{c+a}\\right)\\)，直线\\(BA_2\\)方程为\\(y=-\\dfrac{b^2}{a(c+a)}(x-a)\\)，令\\(x=c\\)得\\(y_C=-\\dfrac{b^2(c-a)}{a(c+a)}\\)。由\\(3\\overrightarrow{FC}=\\overrightarrow{FQ}\\)得\\(3\\times\\left(-\\dfrac{b^2(c-a)}{a(c+a)}\\right)=-\\dfrac{b^2}{a}\\)，整理得\\(2c=4a\\)，所以离心率\\(e=\\dfrac{c}{a}=2\\)"
+## 数据层说明
+
+业务代码只依赖 `IDatabaseAdapter`，SQLite 是默认实现：
+
+```ts
+// src/db/adapter.interface.ts
+interface IDatabaseAdapter {
+  users: IUserRepository;
+  questions: IQuestionRepository;
+  battles: IBattleRepository;
+  errorBank: IErrorBankRepository;
+  favorites: IFavoriteRepository;
+  friends: IFriendRepository;
+  chat: IChatRepository;
 }
 ```
 
----
-
-## 数据模型
-
-### 用户
-
-```javascript
-{
-  id: "user-uuid",
-  username: "用户名",
-  password: "密码哈希",
-  email: "邮箱",
-  score: 1000,
-  wins: 0,
-  losses: 0,
-  createdAt: "时间戳"
-}
-```
-
-### 对战
-
-```javascript
-{
-  id: "battle-uuid",
-  difficulty: "easy|medium|hard",
-  state: "waiting|playing|finished",
-  players: [],
-  questions: [],
-  startTime: "时间戳",
-  endTime: "时间戳",
-  result: {}
-}
-```
+要接 PostgreSQL / MySQL，实现同一组仓储接口即可，页面与 API 不需要改。
 
 ---
 
-## 开发扩展
+## 已知限制
 
-### 调整每局题量
+- 目前是单机部署模型：WebSocket 房间状态在进程内存中，多实例需要额外的房间广播层。
+- SQLite 适合单机 / 小规模使用；并发很高时建议替换为 PostgreSQL 适配器。
+- 敏感词库是基础兜底，不应作为唯一的内容安全手段。
+- AI 录入质量取决于所接入模型；LaTeX 结果建议人工复核后再入库。
 
-```javascript
-function getRandomQuestions(difficulty, count = 5) {
-  // 返回指定难度的题目
-}
-```
+---
 
-### 后续可扩展方向
+## v1 存档
 
-* 判断题
-* 多选题完善
-* 成就系统
-* 全站排行榜
-* 房间对战
-* B 端题库定制
+`legacy/Brightly pk/` 保留了最早的纯 HTML + Node 原型（Express + JSON 文件存储），仅作历史参考，不参与当前构建。
 
 ---
 
 ## License
 
-MIT
-
+[MIT](LICENSE) © connectedGraph
